@@ -2,10 +2,10 @@ package com.veil.app.ui
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.filled.Chat
-import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Shield
+import androidx.compose.material.icons.filled.Update
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -28,15 +28,15 @@ import com.veil.app.ui.screens.SettingsScreen
 
 sealed class Screen(val route: String, val title: String) {
     data object Chats : Screen("chats", "Chats")
-    data object Privacy : Screen("privacy", "Privacy")
-    data object Link : Screen("link", "Link")
+    data object Updates : Screen("updates", "Updates")
+    data object Calls : Screen("calls", "Calls")
     data object Settings : Screen("settings", "Settings")
 }
 
 @Composable
 fun VeilApp() {
     val navController = rememberNavController()
-    val items = listOf(Screen.Chats, Screen.Privacy, Screen.Link, Screen.Settings)
+    val items = listOf(Screen.Chats, Screen.Updates, Screen.Calls, Screen.Settings)
 
     Scaffold(
         bottomBar = {
@@ -49,8 +49,8 @@ fun VeilApp() {
                             Icon(
                                 imageVector = when (screen) {
                                     Screen.Chats -> Icons.Filled.Chat
-                                    Screen.Privacy -> Icons.Filled.Shield
-                                    Screen.Link -> Icons.Filled.Link
+                                    Screen.Updates -> Icons.Filled.Update
+                                    Screen.Calls -> Icons.Filled.Call
                                     Screen.Settings -> Icons.Filled.Settings
                                 },
                                 contentDescription = screen.title
@@ -78,12 +78,12 @@ fun VeilApp() {
             modifier = Modifier.padding(innerPadding)
         ) {
             composable(Screen.Chats.route) { ChatsScreen(navController) }
-            composable(Screen.Privacy.route) { PrivacyScreen() }
-            composable(Screen.Link.route) { LinkingScreen() }
+            composable(Screen.Updates.route) { PrivacyScreen() }
+            composable(Screen.Calls.route) { LinkingScreen() }
             composable(Screen.Settings.route) { SettingsScreen() }
             composable("chat/{name}") { backStackEntry ->
                 val name = backStackEntry.arguments?.getString("name") ?: "Chat"
-                ChatDetailScreen(name)
+                ChatDetailScreen(name, onBack = { navController.popBackStack() })
             }
         }
     }
