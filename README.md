@@ -1,45 +1,49 @@
 # Veil
 
-A privacy-first, open-source WhatsApp companion. Take full control of your messaging experience with advanced privacy tools, local history, and a modern interface.
+**Privacy-first open-source WhatsApp companion for Android.**
 
-## Vision
+Take full control of your messaging with advanced privacy tools, local history, and a modern Material 3 interface.
 
-- Superior privacy controls (per-chat ghost modes, local history vault)
-- AI-powered smart replies (fully local, never leaves your device)
-- Multi-platform: Web, Android, and planned Desktop
-- Modern glassmorphism UI
-- Built on open protocol libraries for reliability
+## Features (current)
 
-## Current Status
+- Clean Jetpack Compose UI
+- Chats list
+- Privacy controls (Ghost Mode, Hide Ticks, Hide Typing, Local History Vault)
+- Settings screen
+- Dark / Light theme support
 
-**Phase 1**: Modern web UI with interactive privacy demo.
+## Requirements
 
-## Tech Stack
+- Android Studio Ladybug or newer
+- Android SDK 35
+- JDK 17+
+- Android device or emulator (API 26+)
 
-- Next.js (App Router)
-- TypeScript
-- Tailwind CSS
-- Future: Rust-based protocol bridge (WASM for web)
+## Build & Run
 
-## Getting Started
-
-```bash
-npm install
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000).
+1. Clone the repo:
+   ```bash
+   git clone https://github.com/harshpandita2000/veil.git
+   cd veil
+   ```
+2. Open the project in Android Studio.
+3. Sync Gradle and run on device/emulator.
 
 ## Roadmap
 
-1. Web UI & interactive privacy controls ✅
-2. Protocol integration for real messaging
-3. Native mobile clients
-4. Local AI features & desktop app
+- [ ] Real WhatsApp protocol integration (whatsapp-rust JNI bridge)
+- [ ] Account linking (QR / phone code)
+- [ ] Message history vault
+- [ ] In-app calls
+- [ ] Media handling & stickers
+- [ ] Multi-account support
+- [ ] AI smart replies (local)
 
 ## Disclaimer
 
-This is an independent open-source project. Not affiliated with WhatsApp or Meta. Using unofficial clients may violate WhatsApp's Terms of Service. Use at your own risk.
+This is an independent open-source project.  
+**Not affiliated with WhatsApp or Meta.**  
+Using unofficial clients may violate WhatsApp's Terms of Service. Use at your own risk.
 
 ---
 
