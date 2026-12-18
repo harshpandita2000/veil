@@ -2,49 +2,56 @@
 
 **Privacy-first open-source WhatsApp companion for Android.**
 
-Take full control of your messaging with advanced privacy tools, local history, and a modern Material 3 interface.
+## Features
 
-## Features (current)
-
-- Clean Jetpack Compose UI
-- Chats list
+- Jetpack Compose UI with Material 3
+- Chats list → real chat detail with message bubbles
 - Privacy controls (Ghost Mode, Hide Ticks, Hide Typing, Local History Vault)
-- Settings screen
-- Dark / Light theme support
+- Account linking screen (QR flow skeleton)
+- Session management
+- Rust JNI bridge skeleton ready for whatsapp-rust
 
 ## Requirements
 
-- Android Studio Ladybug or newer
+- Android Studio Ladybug+
 - Android SDK 35
 - JDK 17+
-- Android device or emulator (API 26+)
+- (Optional) Rust + cargo-ndk for the protocol bridge
 
 ## Build & Run
 
-1. Clone the repo:
-   ```bash
-   git clone https://github.com/harshpandita2000/veil.git
-   cd veil
-   ```
-2. Open the project in Android Studio.
-3. Sync Gradle and run on device/emulator.
+```bash
+git clone https://github.com/harshpandita2000/veil.git
+cd veil
+```
+
+Open in Android Studio → Sync → Run.
+
+### Building the Rust bridge (optional)
+
+```bash
+cd rustbridge
+rustup target add aarch64-linux-android
+cargo ndk -t arm64-v8a -o ../app/src/main/jniLibs build --release
+```
+
+## Architecture
+
+- `app/` — Kotlin + Compose UI
+- `rustbridge/` — Rust JNI wrapper around whatsapp-rust (skeleton)
+- `SessionManager` + `WhatsAppBridge` — linking and protocol boundary
 
 ## Roadmap
 
-- [ ] Real WhatsApp protocol integration (whatsapp-rust JNI bridge)
-- [ ] Account linking (QR / phone code)
-- [ ] Message history vault
-- [ ] In-app calls
-- [ ] Media handling & stickers
-- [ ] Multi-account support
-- [ ] AI smart replies (local)
+- [x] UI shell + chat screen + privacy toggles
+- [x] Linking screen + session skeleton
+- [x] Rust bridge structure
+- [ ] Real whatsapp-rust integration + QR generation
+- [ ] Message send/receive + local history vault
+- [ ] Media, calls, multi-account
 
 ## Disclaimer
 
-This is an independent open-source project.  
+Independent open-source project.  
 **Not affiliated with WhatsApp or Meta.**  
-Using unofficial clients may violate WhatsApp's Terms of Service. Use at your own risk.
-
----
-
-Made with privacy in mind.
+Unofficial clients may violate WhatsApp Terms of Service. Use at your own risk.

@@ -1,5 +1,6 @@
 package com.veil.app.ui.screens
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -15,6 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
 
 data class ChatPreview(
     val name: String,
@@ -31,7 +33,7 @@ private val sampleChats = listOf(
 )
 
 @Composable
-fun ChatsScreen() {
+fun ChatsScreen(navController: NavController) {
     Column(modifier = Modifier.fillMaxSize()) {
         Text(
             text = "Chats",
@@ -47,6 +49,9 @@ fun ChatsScreen() {
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp, vertical = 4.dp)
+                        .clickable {
+                            navController.navigate("chat/${chat.name}")
+                        }
                 ) {
                     Row(
                         modifier = Modifier
