@@ -86,7 +86,7 @@ fun ChatDetailScreen(chatName: String = "Maya") {
 
 @Composable
 private fun MessageBubble(message: Message) {
-    val alignment = if (message.isMine) Alignment.End else Alignment.Start
+    val alignment = if (message.isMine) Alignment.CenterEnd else Alignment.CenterStart
     val bgColor = if (message.isMine) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant
     val textColor = if (message.isMine) Color.White else MaterialTheme.colorScheme.onSurface
 
