@@ -1,10 +1,13 @@
 package com.veil.app.ui.screens
 
+import android.graphics.Bitmap
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -18,8 +21,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.google.zxing.BarcodeFormat
+import com.google.zxing.qrcode.QRCodeWriter
 import com.veil.app.data.SessionManager
 import com.veil.app.data.SessionState
 import kotlinx.coroutines.delay
@@ -69,17 +75,16 @@ fun LinkingScreen() {
                     Spacer(Modifier.height(8.dp))
                     Text("Generating QR…")
                 } else {
-                    Text(
-                        qr!!,
-                        modifier = Modifier.padding(16.dp),
-                        style = MaterialTheme.typography.bodySmall,
-                        textAlign = TextAlign.Center
-                    )
-                    Text(
-                        "(QR string shown — image rendering coming)",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
-                    )
+                    val bitmap = remember(qr) { generateQrBitmap(qr!!, 512) }
+                    if (bitmap != null) {
+                        Image(
+                            bitmap = bitmap.asImageBitmap(),
+                            contentDescription = "QR code",
+                            modifier = Modifier.size(240.dp)
+                        )
+                    } else {
+                        Text(qr!!, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
+                    }
                 }
                 Spacer(Modifier.height(16.dp))
                 OutlinedButton(onClick = {
@@ -107,5 +112,20 @@ fun LinkingScreen() {
                 }
             }
         }
+    }
+}
+
+private fun generateQrBitmap(content: String, size: Int): Bitmap? {
+    return try {
+        val bits = QRCodeWriter().encode(content, BarcodeFormat.QR_CODE, size, size)
+        val bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+        for (x in 0 until size) {
+            for (y in 0 until size) {
+                bmp.setPixel(x, y, if (bits.get(x, y)) 0xFF000000.toInt() else 0xFFFFFFFF.toInt())
+            }
+        }
+        bmp
+    } catch (_: Exception) {
+        null
     }
 }
