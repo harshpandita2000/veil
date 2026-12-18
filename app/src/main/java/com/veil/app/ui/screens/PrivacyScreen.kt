@@ -21,6 +21,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.veil.app.bridge.WhatsAppBridge
 
 @Composable
 fun PrivacyScreen() {
@@ -45,7 +46,10 @@ fun PrivacyScreen() {
         )
         Spacer(Modifier.height(16.dp))
 
-        PrivacyRow("Ghost Mode", "Appear offline. Hide last seen while using Veil.", ghostMode) { ghostMode = it }
+        PrivacyRow("Ghost Mode", "Appear offline. Hide last seen while using Veil.", ghostMode) {
+            ghostMode = it
+            WhatsAppBridge.setGhostMode(it)
+        }
         PrivacyRow("Hide Read Ticks", "Don’t send blue ticks or voice played receipts.", hideTicks) { hideTicks = it }
         PrivacyRow("Hide Typing", "Don’t show typing or recording status.", hideTyping) { hideTyping = it }
         PrivacyRow("Keep Deleted Messages", "Save deleted and edited messages locally.", keepDeleted) { keepDeleted = it }
