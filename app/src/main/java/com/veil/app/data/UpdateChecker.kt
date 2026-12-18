@@ -10,7 +10,8 @@ data class UpdateInfo(
     val latestVersion: String,
     val releaseUrl: String,
     val isUpdateAvailable: Boolean,
-    val error: String? = null
+    val error: String? = null,
+    val message: String? = null
 )
 
 object UpdateChecker {
@@ -27,22 +28,31 @@ object UpdateChecker {
             conn.connectTimeout = 10000
             conn.readTimeout = 10000
 
-            if (conn.responseCode != 200) {
-                return@withContext UpdateInfo("", "", false, "Failed to check (${conn.responseCode})")
+            when (conn.responseCode) {
+                200 -> {
+                    val json = conn.inputStream.bufferedReader().use { it.readText() }
+                    val obj = JSONObject(json)
+                    val tag = obj.optString("tag_name", "").removePrefix("v")
+                    val htmlUrl = obj.optString("html_url", "https://github.com/$REPO/releases")
+                    val available = tag.isNotEmpty() && compareVersions(tag, CURRENT_VERSION) > 0
+                    UpdateInfo(
+                        latestVersion = tag,
+                        releaseUrl = htmlUrl,
+                        isUpdateAvailable = available,
+                        message = if (available) null else "You're up to date"
+                    )
+                }
+                404 -> {
+                    // No releases published yet
+                    UpdateInfo(
+                        latestVersion = CURRENT_VERSION,
+                        releaseUrl = "https://github.com/$REPO/releases",
+                        isUpdateAvailable = false,
+                        message = "No updates published yet"
+                    )
+                }
+                else -> UpdateInfo("", "", false, "Failed to check (${conn.responseCode})")
             }
-
-            val json = conn.inputStream.bufferedReader().use { it.readText() }
-            val obj = JSONObject(json)
-            val tag = obj.optString("tag_name", "").removePrefix("v")
-            val htmlUrl = obj.optString("html_url", "https://github.com/$REPO/releases")
-
-            val available = tag.isNotEmpty() && compareVersions(tag, CURRENT_VERSION) > 0
-
-            UpdateInfo(
-                latestVersion = tag,
-                releaseUrl = htmlUrl,
-                isUpdateAvailable = available
-            )
         } catch (e: Exception) {
             UpdateInfo("", "", false, e.message ?: "Network error")
         }
