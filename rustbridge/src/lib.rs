@@ -1,12 +1,19 @@
 //! Veil Rust bridge
 //!
-//! Wraps whatsapp-rust and exposes JNI for Android.
+//! Wraps whatsapp-rust and exposes a JNI interface for the Android app.
+//!
+//! To enable real protocol support:
+//! 1. Uncomment the whatsapp-rust dependency in Cargo.toml
+//! 2. Implement the functions below using the Bot / Client API
+//! 3. Build with cargo-ndk for arm64-v8a
+//!
+//! See https://whatsapp-rust.jlucaso.com for the library docs.
 
 use std::os::raw::c_char;
 
 #[no_mangle]
 pub extern "C" fn Java_com_veil_app_bridge_WhatsAppBridge_nativeStart() {
-    // TODO: Initialize whatsapp-rust Bot
+    // TODO: Start tokio runtime and initialize whatsapp-rust Bot
 }
 
 #[no_mangle]
