@@ -2,6 +2,18 @@
 
 **Privacy-first open-source WhatsApp companion for Android.**
 
+## Download APK
+
+The latest debug APK is built automatically by GitHub Actions.
+
+1. Go to [Actions](https://github.com/harshpandita2000/veil/actions)
+2. Click the latest **Build APK** run
+3. Scroll down to **Artifacts**
+4. Download `veil-debug-apk`
+5. Install the `.apk` on your Android device (enable unknown sources if needed)
+
+You can also trigger a new build manually from the Actions tab → **Build APK** → **Run workflow**.
+
 ## Features
 
 - Jetpack Compose UI with Material 3
