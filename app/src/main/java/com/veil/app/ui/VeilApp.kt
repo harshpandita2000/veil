@@ -31,7 +31,6 @@ sealed class Screen(val route: String, val title: String) {
     data object Privacy : Screen("privacy", "Privacy")
     data object Link : Screen("link", "Link")
     data object Settings : Screen("settings", "Settings")
-    data object ChatDetail : Screen("chat/{name}", "Chat")
 }
 
 @Composable
@@ -49,11 +48,10 @@ fun VeilApp() {
                         icon = {
                             Icon(
                                 imageVector = when (screen) {
-                                    Screen.Chats -> Icons.Default.Chat
-                                    Screen.Privacy -> Icons.Default.Shield
-                                    Screen.Link -> Icons.Default.Link
-                                    Screen.Settings -> Icons.Default.Settings
-                                    else -> Icons.Default.Chat
+                                    Screen.Chats -> Icons.Filled.Chat
+                                    Screen.Privacy -> Icons.Filled.Shield
+                                    Screen.Link -> Icons.Filled.Link
+                                    Screen.Settings -> Icons.Filled.Settings
                                 },
                                 contentDescription = screen.title
                             )
