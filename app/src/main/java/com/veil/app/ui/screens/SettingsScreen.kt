@@ -83,7 +83,7 @@ fun SettingsScreen(onNavigate: (String) -> Unit = {}) {
                     }
                 } else {
                     Spacer(Modifier.height(8.dp))
-                    Text("You're up to date")
+                    Text(updateInfo!!.message ?: "You're up to date")
                 }
             }
         }
