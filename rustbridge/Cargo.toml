@@ -7,8 +7,8 @@ edition = "2021"
 crate-type = ["cdylib"]
 
 [dependencies]
-# Uncomment when ready to link the real protocol:
-# whatsapp-rust = "0.9"
-# jni = "0.21"
-# tokio = { version = "1", features = ["full"] }
-# serde = { version = "1", features = ["derive"] }
+whatsapp-rust = "0.9"
+jni = "0.21"
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1", features = ["derive"] }
+once_cell = "1"
